@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Arretada, a revista do bordado livre | Pernambuco Entrelinhas</title>
+<meta name="description" content="Revista de bordado livre feita por Kitéria, da Pernambuco Entrelinhas: sete pontos passo a passo, teste, joguinhos e um risco grátis pra imprimir.">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Arretada, a revista do bordado livre">
+<meta property="og:description" content="Um presente de mim pra tu: sete pontos, joguinhos e um risco pra imprimir.">
+<meta property="og:image" content="https://www.pernambucoentrelinhas.com/arretada/capa.jpg">
+<meta property="og:url" content="https://www.pernambucoentrelinhas.com/arretada">
+<meta name="theme-color" content="#16296B">
+<link rel="icon" href="/imagens/logo.png">
+<link rel="preload" as="image" href="/arretada/p/01.webp">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Work+Sans:wght@500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+:root{--azul:#16296B;--bordo:#9B1B2E;--amarelo:#EBB123;--cru:#F6ECDD}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+body{background:#E4D6BF;color:var(--azul);font-family:'Work Sans',system-ui,sans-serif;display:flex;flex-direction:column;height:100dvh;
+ -webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+header{flex:none;display:flex;align-items:center;justify-content:center;gap:.5rem;padding:calc(.55rem + env(safe-area-inset-top)) 1rem .3rem}
+header a{color:inherit;text-decoration:none;font-size:.82rem;font-weight:600;display:flex;align-items:center;gap:.45rem;min-height:36px}
+header img{width:28px;height:28px}
+#palco{flex:1;min-height:0;position:relative;touch-action:none;cursor:grab;outline-offset:-4px}
+#palco.puxa{cursor:grabbing}
+#livro{position:absolute;transition:transform .5s ease}
+.pg{background:#fff;overflow:hidden}
+.pg img{display:block;width:100%;height:100%;pointer-events:none;-webkit-touch-callout:none}
+.pg.verso{background:#F3E9DA}
+.pg.verso img{transform:scaleX(-1);opacity:.1}
+.stf__parent{position:relative;display:block}
+.stf__block{position:absolute;inset:0}
+.stf__item{display:none;position:absolute}
+.stf__outerShadow,.stf__innerShadow,.stf__hardShadow,.stf__hardInnerShadow{position:absolute;left:0;top:0}
+#folha{position:absolute;box-shadow:0 10px 30px rgba(60,38,10,.28),0 2px 6px rgba(60,38,10,.2);transition:left .5s ease,width .5s ease}
+#dica{flex:none;text-align:center;font-size:.9rem;font-weight:500;height:1.7rem;line-height:1.7rem;color:var(--bordo);transition:opacity .4s}
+nav{flex:none;display:flex;justify-content:center;align-items:center;gap:.35rem;padding:.2rem .5rem calc(.6rem + env(safe-area-inset-bottom))}
+button,.bt{font:600 .85rem 'Work Sans',system-ui,sans-serif;color:var(--azul);background:none;border:0;border-radius:10px;min-width:44px;height:44px;padding:0 .6rem;display:inline-flex;align-items:center;justify-content:center;gap:.4rem;cursor:pointer;text-decoration:none}
+button:hover{background:rgba(22,41,107,.09)}
+button:disabled{opacity:.3;cursor:default;background:none}
+:focus-visible{outline:3px solid var(--bordo);outline-offset:2px}
+svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#num{min-width:5.2rem;text-align:center;font-size:.85rem;font-weight:600;font-variant-numeric:tabular-nums}
+#baixar{background:var(--azul);color:#fff;padding:0 .95rem;margin-left:.3rem}
+#baixar:hover{background:#0f1e52}
+#som[aria-pressed=false] .on,#som[aria-pressed=true] .off{display:none}
+#lupaTela{position:fixed;inset:0;background:#2b2115;display:none;z-index:50}
+#lupaTela.abre{display:block}
+#rola{position:absolute;inset:0;overflow:auto;-webkit-overflow-scrolling:touch;touch-action:auto;overscroll-behavior:contain}
+#rola img{display:block;margin:0 auto;width:max(230vw,900px);max-width:none}
+#fecha{position:fixed;right:14px;bottom:calc(18px + env(safe-area-inset-bottom));background:var(--amarelo);color:#1c1408;padding:0 1.1rem;height:48px;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+dialog{border:0;border-radius:16px;background:var(--cru);color:#2a2116;padding:1.4rem;width:min(92vw,400px);margin:auto;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(35,24,8,.55)}
+dialog h2{font:400 1.7rem 'Abril Fatface',serif;color:var(--azul);margin-bottom:.9rem}
+dialog .bt{width:100%;height:auto;min-height:56px;justify-content:space-between;padding:.6rem 1rem;margin-bottom:.6rem;color:#fff;background:var(--azul);font-size:1rem}
+dialog .bt+.bt{background:var(--bordo)}
+dialog .bt small{font-weight:500;font-size:.82rem;white-space:nowrap}
+dialog p{font-size:.92rem;line-height:1.5;margin:.7rem 0}
+dialog form{text-align:right}
+@media (max-width:480px){#baixar{padding:0 .8rem}nav{gap:.1rem}#num{min-width:4.3rem}}
+@media (max-height:480px){header,#dica{display:none}}
+@media (prefers-reduced-motion:reduce){#livro,#folha{transition:none}}
+</style>
+</head>
+<body>
+<header><a href="/links"><img src="/imagens/logo.png" alt="">Pernambuco Entrelinhas</a></header>
+<div id="palco" tabindex="0" role="group" aria-label="Revista Arretada. Use as setas do teclado para virar as páginas."></div>
+<div id="dica">Puxa a pontinha pra virar</div>
+<nav aria-label="Controles da revista">
+<button id="ant" aria-label="Página anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+<span id="num" aria-live="polite"></span>
+<button id="prox" aria-label="Próxima página"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+<button id="lupa" aria-label="Aumentar a página"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.8-4.8M10.5 8v5M8 10.5h5"/></svg></button>
+<button id="som" aria-pressed="true" aria-label="Som da página"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.500 9.500z"/><path class="on" d="M15.500 9a4.500 4.500 0 010 6M18 6.500a8 8 0 010 11"/><path class="off" d="M16 9.500l5 5M21 9.500l-5 5"/></svg></button>
+<button id="baixar"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10.500l5 5 5-5M5 20h14"/></svg>Baixar</button>
+</nav>
+<div id="lupaTela" role="dialog" aria-modal="true" aria-label="Página aumentada"><div id="rola"><img alt=""></div><button id="fecha">Fechar</button></div>
+<dialog id="dl" aria-labelledby="dlt"><h2 id="dlt">Leva pra casa</h2>
+<a class="bt" href="/arretada/Arretada-Edicao-Zero.pdf" target="_blank" rel="noopener">A revista inteira <small>PDF, 8,7 MB</small></a>
+<a class="bt" href="/arretada/Arretada-Risco-A4.pdf" target="_blank" rel="noopener">Só o risco <small>PDF, 1,6 MB</small></a>
+<p>Pra imprimir o risco: folha A4, tamanho real (100%).</p>
+<p>Abriu pelo Instagram e não baixou? Toca nos três pontinhos e abre no navegador.</p>
+<form method="dialog"><button>Fechar</button></form></dialog>
+<noscript><p style="padding:1rem">A revista também está em <a href="/arretada/Arretada-Edicao-Zero.pdf">PDF</a>.</p></noscript>
+<script src="/arretada/page-flip.js"></script>
+<script>
+(function(){
+const N=24, R=1871/1322, $=i=>document.getElementById(i), palco=$('palco');
+const nomes=['Capa: Arretada, a revista do bordado livre, edição zero','Chegue mais e índice','Separa aí: materiais','Antes da agulha: seis regrinhas','Ponto atrás','Ponto partido','Ponto haste','Ponto margarida','Ponto cheio','Nó francês','Ponto rosa','Teste: qual ponto é você?','Caça-palavras','Jogo dos 7 erros','Dica cultural','Risco pra bordar: Tudo já é antes de ser','O combinado e a lista pra bordar','As linhas','Guia de cores','Mapa dos pontos','O risco','Risco colorido','Risco só no traço','Bordou? Me mostra!'];
+const src=i=>'/arretada/p/'+String(i+1).padStart(2,'0')+'.webp';
+const calma=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let pf,flip,livro,folha,dupla,W,H,atual=0,virando=false,virou=false,arrasto=null,peek=0;
+
+/* ---------- som de papel, gerado na hora ---------- */
+let ac,sons=[],somOn=true;
+try{somOn=localStorage.getItem('arretada-som')!=='0'}catch(e){}
+function papel(sr){
+  const d=.62+Math.random()*.1,n=d*sr|0,o=new Float32Array(n),r=()=>Math.random()*2-1;
+  let l1=0,b1=0,l2=0,b2=0,lp=0;
+  const pico=.2+Math.random()*.06;
+  for(let i=0;i<n;i++){
+    const t=i/sr,x=t/d;
+    /* sopro da folha: ruído com filtro que sobe e desce */
+    const fc=1100+2600*Math.sin(Math.PI*Math.min(1,x*1.15)),f=2*Math.sin(Math.PI*fc/sr),w=r();
+    l1+=f*b1; b1+=f*(w-l1-1.1*b1);
+    const env=t<pico?Math.pow(t/pico,1.6):Math.exp(-(t-pico)*8.5);
+    o[i]+=b1*env*(.24+.1*Math.sin(t*71+Math.sin(t*23)*2));
+    /* batidinha da folha assentando */
+    const u=t-(d-.2); lp+=.09*(r()-lp);
+    if(u>0)o[i]+=lp*Math.min(1,u*300)*Math.exp(-u*38)*1.1;
+  }
+  /* estalinhos da fibra */
+  const g=46+Math.random()*20|0;
+  for(let k=0;k<g;k++){
+    const c=Math.pow(Math.random(),1.3)*(d-.12),p=c*sr|0,m=(.0012+Math.random()*.0045)*sr,a=.1+.32*Math.pow(Math.random(),3);
+    const f=2*Math.sin(Math.PI*(2200+Math.random()*4200)/sr);l2=b2=0;
+    for(let i=0;i<m*5&&p+i<n;i++){l2+=f*b2;b2+=f*(r()-l2-.7*b2);o[p+i]+=b2*a*Math.exp(-i/m)}
+  }
+  /* tira o chiado agudo, deixa o corpo do papel */
+  const k=1-Math.exp(-2*Math.PI*4200/sr);let z1=0,z2=0,z3=0;
+  for(let i=0;i<n;i++){z1+=k*(o[i]-z1);z2+=k*(z1-z2);z3+=k*(z2-z3);o[i]=z3}
+  let mx=0;for(const v of o)mx=Math.max(mx,Math.abs(v));
+  for(let i=0;i<n;i++)o[i]*=.6/mx*Math.min(1,i/200,(n-i)/600);
+  return o;
+}
+window.__papel=papel;
+function acorda(){
+  try{
+    if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)();
+      for(let k=0;k<4;k++){const p=papel(ac.sampleRate),b=ac.createBuffer(1,p.length,ac.sampleRate);b.getChannelData(0).set(p);sons.push(b)}}
+    if(ac.state!=='running')ac.resume();
+  }catch(e){}
+}
+function toca(){
+  if(!somOn)return; acorda(); if(!ac||!sons.length)return;
+  const s=ac.createBufferSource(),g=ac.createGain();
+  s.buffer=sons[Math.random()*sons.length|0];s.playbackRate.value=.94+Math.random()*.12;g.gain.value=.8;
+  s.connect(g).connect(ac.destination);s.start();
+}
+
+/* ---------- montagem ---------- */
+function monta(){
+  if(peek)cancelAnimationFrame(peek);peek=0;arrasto=null;virando=false;
+  if(pf){try{pf.destroy()}catch(e){}}
+  palco.innerHTML='';
+  const pw=palco.clientWidth,ph=palco.clientHeight,m=pw<600?14:36;
+  dupla=pw>ph*1.12&&pw>640;
+  W=Math.floor(Math.min((pw-m*2)/(dupla?2:1),(ph-16)/R));H=Math.floor(W*R);
+  folha=document.createElement('div');folha.id='folha';
+  livro=document.createElement('div');livro.id='livro';
+  const larg=dupla?W*2:W;
+  livro.style.cssText=`width:${larg}px;height:${H}px;left:${(pw-larg)/2}px;top:${(ph-H)/2}px`;
+  folha.style.height=H+'px';folha.style.top=(ph-H)/2+'px';
+  palco.append(folha,livro);
+  const alvo=document.createElement('div');livro.append(alvo);
+  const pgs=nomes.map((t,i)=>{const d=document.createElement('div');d.className='pg';const im=new Image();im.alt=t;im.draggable=false;im.dataset.i=i;d.append(im);return d});
+  pf=new St.PageFlip(alvo,{width:W,height:H,size:'fixed',usePortrait:!dupla,showCover:true,useMouseEvents:false,drawShadow:true,maxShadowOpacity:.45,flippingTime:600,startPage:atual,autoSize:true});
+  window.__pf=pf;
+  /* carrega as imagens perto da página atual */
+  pf.on('flip',e=>{atual=e.data;depois()});
+  alvo.append(...pgs);pf._pgs=pgs;pf.loadFromHTML(pgs);
+  flip=pf.getFlipController();
+  for(let i=0;i<N;i++)pf.getPage(i).setDensity('soft');
+  depois();
+}
+function carrega(){
+  pf._pgs.forEach((d,i)=>{const im=d.firstChild;if(Math.abs(i-atual)<=4&&!im.getAttribute('src'))im.src=src(i)});
+}
+function visiveis(){
+  if(!dupla||atual===0||atual===N-1)return[atual];
+  const a=atual%2?atual:atual-1;return[a,a+1];
+}
+function depois(){
+  const v=visiveis();carrega();
+  $('num').textContent=(v.length>1?(v[0]+1)+' e '+(v[1]+1):v[0]+1)+' de '+N;
+  $('ant').disabled=v[0]===0;$('prox').disabled=v[v.length-1]===N-1;
+  const pw=palco.clientWidth;
+  let dx=0,l=(pw-(dupla?2*W:W))/2,w=dupla?2*W:W;
+  if(dupla&&v.length===1){dx=atual===0?-W/2:W/2;l=(pw-W)/2;w=W}
+  livro.style.transform=`translateX(${dx}px)`;folha.style.left=l+'px';folha.style.width=w+'px';
+}
+
+/* ---------- virada ---------- */
+/* px,py: onde está a ponta da folha, em coordenadas da página (px vai de W até -W) */
+function dobra(dir,px,py){
+  const r=pf.getBoundsRect(),x=r.left+r.width/2+(dir>0?px:-px);
+  flip.fold({x,y:r.top+py});
+  if(!dupla&&dir>0&&flip.flippingPage)flip.flippingPage.getElement().classList.add('verso');
+}
+function comeca(dir){
+  if(dir>0?$('prox').disabled:$('ant').disabled)return false;
+  const r=pf.getBoundsRect();
+  if(flip.calc)solta();
+  if(!flip.start({x:dir>0?r.left+r.width-3:r.left+3,y:r.top+H-3}))return false;
+  return true;
+}
+function solta(){
+  const rd=pf.getRender();rd.finishAnimation&&rd.finishAnimation();
+  rd.setBottomPage(null);rd.setFlippingPage(null);rd.clearShadow();flip.setState('read');flip.reset();
+}
+const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2, sai=t=>1-Math.pow(1-t,2.2);
+function anima(dir,de,vira,dur){
+  virando=true;
+  const fim=vira?-W:W,livre=de.t0===undefined,ini=performance.now();
+  if(vira){toca();escondeDica()}
+  if(calma)dur=1;
+  return new Promise(ok=>{
+    const passo=agora=>{
+      const t=Math.min(1,(agora-ini)/dur),e=(livre?sai:ease)(t);
+      const px=de.x+(fim-de.x)*e;
+      /* a ponta sobe na diagonal e assenta no fim */
+      const base=de.y+(H-1-de.y)*e, sobe=vira?Math.sin(Math.PI*e)*Math.min(H*.16,W*.24)*(livre?.35:1):0;
+      if(t<1){dobra(dir,Math.max(-W+1,Math.min(W-1,px)),Math.min(H-1,base-sobe));requestAnimationFrame(passo)}
+      else{
+        solta();
+        if(vira){dir>0?pf.turnToNextPage():pf.turnToPrevPage()}
+        virando=false;ok();if(!virou)agenda();
+      }
+    };
+    requestAnimationFrame(passo);
+  });
+}
+function vai(dir){
+  paraPeek();if(virando||!comeca(dir))return;
+  /* na página única, a volta só aparece da metade em diante */
+  const x=!dupla&&dir<0?-1:W-1;
+  anima(dir,{x,y:H-1,t0:1},true,!dupla&&dir<0?560:850);
+}
+
+/* ---------- pontinha levantada, chamando pra puxar ---------- */
+let agendado=0;
+function paraPeek(){clearTimeout(agendado);if(peek){cancelAnimationFrame(peek);peek=0;solta()}}
+function agenda(){clearTimeout(agendado);if(!calma)agendado=setTimeout(chama,900)}
+function chama(){
+  if(virando||arrasto||virou||$('prox').disabled||!comeca(1))return;
+  const ini=performance.now(),tam=Math.min(W*.2,90);
+  const passo=a=>{
+    const t=(a-ini)/1000,k=Math.min(1,t/.6),s=tam*sai(k)*(1+.16*Math.sin(t*2.6));
+    dobra(1,W-s,H-s*.62);peek=requestAnimationFrame(passo);
+  };
+  peek=requestAnimationFrame(passo);
+}
+function escondeDica(){virou=true;$('dica').style.opacity=0}
+
+/* ---------- dedo e mouse ---------- */
+const dedos=new Map();
+palco.addEventListener('pointerdown',e=>{
+  dedos.set(e.pointerId,1);
+  if(dedos.size>1){arrasto=null;if(!virando&&flip.calc)solta();abreLupa();return}
+  if(virando||e.button>0)return;
+  try{palco.setPointerCapture(e.pointerId)}catch(_){}
+  arrasto={id:e.pointerId,x:e.clientX,y:e.clientY,t:performance.now(),dir:0,ux:e.clientX,ut:performance.now(),v:0};
+});
+palco.addEventListener('pointermove',e=>{
+  const a=arrasto;if(!a||e.pointerId!==a.id)return;
+  const dx=e.clientX-a.x,dy=e.clientY-a.y,ag=performance.now();
+  if(!a.dir){
+    if(Math.abs(dx)<6)return;
+    paraPeek();
+    const d=dx<0?1:-1;if(!comeca(d)){arrasto=null;return}
+    a.dir=d;palco.classList.add('puxa');
+  }
+  if(ag>a.ut){a.v=.7*(e.clientX-a.ux)/(ag-a.ut)+.3*a.v;a.ux=e.clientX;a.ut=ag}
+  const anda=Math.max(0,a.dir>0?-dx:dx);
+  const ini=!dupla&&a.dir<0?0:W-1,k=!dupla&&a.dir<0?1.1:1.75;
+  a.px=Math.max(-W+1,Math.min(W-1,ini-anda*k));
+  a.py=Math.max(H*.55,Math.min(H-1,H-1-Math.min(anda*.32,H*.13)+Math.min(0,dy)*.5));
+  dobra(a.dir,a.px,a.py);
+});
+function larga(e){
+  dedos.delete(e.pointerId);acorda();palco.classList.remove('puxa');
+  const a=arrasto;if(!a||e.pointerId!==a.id)return;arrasto=null;
+  if(!a.dir){
+    if(e.type==='pointercancel'||performance.now()-a.t>500)return;
+    const b=livro.getBoundingClientRect(),x=(e.clientX-b.left)/b.width;
+    if(dupla?x>=0.5:x>.3)vai(1);else vai(-1);return;
+  }
+  if(a.px===undefined){solta();return}
+  if(performance.now()-a.ut>90)a.v=0;
+  const rapido=a.dir>0?a.v<-.35:a.v>.35,volta=a.dir>0?a.v>.35:a.v<-.35;
+  const passou=!dupla&&a.dir<0?a.px<-W*.35:a.px<W*.2;
+  const vira=e.type!=='pointercancel'&&(rapido||(passou&&!volta));
+  const falta=Math.abs((vira?-W:W)-a.px)/(2*W);
+  anima(a.dir,{x:a.px,y:a.py},vira,220+420*falta);
+}
+palco.addEventListener('pointerup',larga);palco.addEventListener('pointercancel',larga);
+palco.addEventListener('dragstart',e=>e.preventDefault());
+
+/* ---------- botões ---------- */
+$('ant').onclick=()=>{acorda();vai(-1)};$('prox').onclick=()=>{acorda();vai(1)};
+addEventListener('keydown',e=>{
+  if($('dl').open)return;
+  if($('lupaTela').classList.contains('abre')){if(e.key==='Escape')fechaLupa();return}
+  if(e.key==='ArrowRight'||e.key==='PageDown')vai(1);else if(e.key==='ArrowLeft'||e.key==='PageUp')vai(-1);
+});
+const pintaSom=()=>$('som').setAttribute('aria-pressed',somOn);pintaSom();
+$('som').onclick=()=>{somOn=!somOn;pintaSom();try{localStorage.setItem('arretada-som',somOn?'1':'0')}catch(e){}if(somOn)toca()};
+$('baixar').onclick=()=>$('dl').showModal();
+$('dl').onclick=e=>{if(e.target===$('dl'))$('dl').close()};
+let ladoLupa=0;
+function abreLupa(){
+  paraPeek();dedos.clear();arrasto=null;
+  const v=visiveis(),im=$('rola').firstChild;im.alt=nomes[v[0]];
+  $('rola').querySelectorAll('img+img').forEach(x=>x.remove());
+  im.src=src(v[0]);im.style.width=dupla?'min(1300px,94vw)':'';
+  if(v[1]!==undefined){const b=im.cloneNode();b.src=src(v[1]);b.alt=nomes[v[1]];$('rola').append(b)}
+  $('lupaTela').classList.add('abre');$('rola').scrollTo(0,0);$('fecha').focus({preventScroll:true});
+}
+function fechaLupa(){$('lupaTela').classList.remove('abre');$('lupa').focus({preventScroll:true})}
+$('lupa').onclick=abreLupa;$('fecha').onclick=fechaLupa;
+
+let tr,uw=0,uh=0;
+const ajusta=()=>{const w=palco.clientWidth,h=palco.clientHeight;if(Math.abs(w-uw)<2&&Math.abs(h-uh)<2)return;uw=w;uh=h;paraPeek();monta();if(!virou)agenda()};
+new ResizeObserver(()=>{clearTimeout(tr);tr=setTimeout(ajusta,uw?180:0)}).observe(palco);
+})();
+</script>
+</body>
+</html>
