@@ -95,52 +95,19 @@ const src=i=>'/arretada/p/'+String(i+1).padStart(2,'0')+'.webp';
 const calma=matchMedia('(prefers-reduced-motion:reduce)').matches;
 let pf,flip,livro,folha,dupla,W,H,atual=0,virando=false,virou=false,arrasto=null,peek=0;
 
-/* ---------- som de papel, gerado na hora ---------- */
-let ac,sons=[],somOn=true;
+/* ---------- som de papel ---------- */
+let somOn=true,ultimo=null,quando=0,vez=0;
 try{somOn=localStorage.getItem('arretada-som')!=='0'}catch(e){}
-function papel(sr){
-  const d=.62+Math.random()*.1,n=d*sr|0,o=new Float32Array(n),r=()=>Math.random()*2-1;
-  let l1=0,b1=0,l2=0,b2=0,lp=0;
-  const pico=.2+Math.random()*.06;
-  for(let i=0;i<n;i++){
-    const t=i/sr,x=t/d;
-    /* sopro da folha: ruído com filtro que sobe e desce */
-    const fc=1100+2600*Math.sin(Math.PI*Math.min(1,x*1.15)),f=2*Math.sin(Math.PI*fc/sr),w=r();
-    l1+=f*b1; b1+=f*(w-l1-1.1*b1);
-    const env=t<pico?Math.pow(t/pico,1.6):Math.exp(-(t-pico)*8.5);
-    o[i]+=b1*env*(.24+.1*Math.sin(t*71+Math.sin(t*23)*2));
-    /* batidinha da folha assentando */
-    const u=t-(d-.2); lp+=.09*(r()-lp);
-    if(u>0)o[i]+=lp*Math.min(1,u*300)*Math.exp(-u*38)*.4;
-  }
-  /* estalinhos da fibra */
-  const g=46+Math.random()*20|0;
-  for(let k=0;k<g;k++){
-    const c=Math.pow(Math.random(),1.3)*(d-.12),p=c*sr|0,m=(.0012+Math.random()*.0045)*sr,a=.1+.32*Math.pow(Math.random(),3);
-    const f=2*Math.sin(Math.PI*(2200+Math.random()*4200)/sr);l2=b2=0;
-    for(let i=0;i<m*5&&p+i<n;i++){l2+=f*b2;b2+=f*(r()-l2-.7*b2);o[p+i]+=b2*a*Math.exp(-i/m)}
-  }
-  /* tira o chiado agudo, deixa o corpo do papel */
-  const k=1-Math.exp(-2*Math.PI*4200/sr);let z1=0,z2=0,z3=0;
-  for(let i=0;i<n;i++){z1+=k*(o[i]-z1);z2+=k*(z1-z2);z3+=k*(z2-z3);o[i]=z3}
-  let mx=0;for(const v of o)mx=Math.max(mx,Math.abs(v));
-  for(let i=0;i<n;i++)o[i]*=.6/mx*Math.min(1,i/200,(n-i)/600);
-  return o;
-}
-window.__papel=papel;
-function acorda(){
-  try{
-    if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)();
-      for(let k=0;k<4;k++){const p=papel(ac.sampleRate),b=ac.createBuffer(1,p.length,ac.sampleRate);b.getChannelData(0).set(p);sons.push(b)}}
-    if(ac.state!=='running')ac.resume();
-  }catch(e){}
-}
+const sons=[1,2,3].map(n=>{const a=new Audio('/arretada/folha'+n+'.mp3');a.preload='auto';return a});
 function toca(){
-  if(!somOn)return; acorda(); if(!ac||!sons.length)return;
-  const s=ac.createBufferSource(),g=ac.createGain();
-  s.buffer=sons[Math.random()*sons.length|0];s.playbackRate.value=.94+Math.random()*.12;g.gain.value=.8;
-  s.connect(g).connect(ac.destination);s.start();
+  if(!somOn)return;
+  const a=ultimo=sons[vez++%3];quando=performance.now();
+  try{a.currentTime=0;const p=a.play();if(p)p.catch(()=>{})}catch(e){}
 }
+/* alguns celulares só liberam o som no fim do toque: tenta de novo ali */
+['touchend','click'].forEach(t=>addEventListener(t,()=>{
+  if(somOn&&ultimo&&ultimo.paused&&ultimo.currentTime===0&&performance.now()-quando<500){const p=ultimo.play();if(p)p.catch(()=>{})}
+}));
 
 /* ---------- montagem ---------- */
 function monta(){
@@ -272,7 +239,7 @@ palco.addEventListener('pointermove',e=>{
   dobra(a.dir,a.px,a.py);
 });
 function larga(e){
-  dedos.delete(e.pointerId);acorda();palco.classList.remove('puxa');
+  dedos.delete(e.pointerId);palco.classList.remove('puxa');
   const a=arrasto;if(!a||e.pointerId!==a.id)return;arrasto=null;
   if(!a.dir){
     if(e.type==='pointercancel'||performance.now()-a.t>500)return;
@@ -291,7 +258,7 @@ palco.addEventListener('pointerup',larga);palco.addEventListener('pointercancel'
 palco.addEventListener('dragstart',e=>e.preventDefault());
 
 /* ---------- botões ---------- */
-$('ant').onclick=()=>{acorda();vai(-1)};$('prox').onclick=()=>{acorda();vai(1)};
+$('ant').onclick=()=>{vai(-1)};$('prox').onclick=()=>{vai(1)};
 addEventListener('keydown',e=>{
   if($('dl').open)return;
   if($('lupaTela').classList.contains('abre')){if(e.key==='Escape')fechaLupa();return}
