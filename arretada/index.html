@@ -111,7 +111,7 @@ function papel(sr){
     o[i]+=b1*env*(.24+.1*Math.sin(t*71+Math.sin(t*23)*2));
     /* batidinha da folha assentando */
     const u=t-(d-.2); lp+=.09*(r()-lp);
-    if(u>0)o[i]+=lp*Math.min(1,u*300)*Math.exp(-u*38)*1.1;
+    if(u>0)o[i]+=lp*Math.min(1,u*300)*Math.exp(-u*38)*.4;
   }
   /* estalinhos da fibra */
   const g=46+Math.random()*20|0;
