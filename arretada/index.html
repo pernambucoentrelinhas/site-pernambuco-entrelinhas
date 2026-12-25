@@ -98,7 +98,7 @@ let pf,flip,livro,folha,dupla,W,H,atual=0,virando=false,virou=false,arrasto=null
 /* ---------- som de papel ---------- */
 let somOn=true,ultimo=null,quando=0,vez=0;
 try{somOn=localStorage.getItem('arretada-som')!=='0'}catch(e){}
-const sons=[1,2,3].map(n=>{const a=new Audio('/arretada/folha'+n+'.mp3');a.preload='auto';return a});
+const sons=[1,2,3].map(n=>{const a=new Audio('/arretada/folha'+n+'.mp3?v=2');a.preload='auto';return a});
 function toca(){
   if(!somOn)return;
   const a=ultimo=sons[vez++%3];quando=performance.now();
